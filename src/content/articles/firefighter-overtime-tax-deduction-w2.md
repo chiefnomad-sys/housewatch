@@ -1,7 +1,7 @@
 ---
 title: Most firefighter overtime won't count toward the federal overtime tax break
 dek: Starting with 2026 pay, employers have to report deductible overtime on the W-2 in Box 12, code TT. Under the federal rules for fire departments, that number covers only the premium on hours past the FLSA line, not every hour your contract calls overtime.
-date: 2026-12-01
+date: 2026-11-30
 beats:
   - Paycheck
 author: Housewatch staff
