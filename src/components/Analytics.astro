@@ -1,0 +1,25 @@
+---
+// Cloudflare Web Analytics: counts visits without cookies or personal data.
+// It loads only on the live site, and only once the site token is set in
+// Netlify as CF_ANALYTICS_TOKEN. With no token it renders nothing.
+//
+// The token is a 32-character code. If the whole snippet from Cloudflare, or
+// the token with quotes around it, was pasted into Netlify instead, the code
+// is picked out of it. The build log says whether analytics is on, but never
+// prints the token.
+const raw = (process.env.CF_ANALYTICS_TOKEN ?? '').trim();
+const live = process.env.CONTEXT === 'production';
+const token = raw.match(/[a-f0-9]{32}/i)?.[0] ?? (/^[A-Za-z0-9]+$/.test(raw) ? raw : '');
+const beacon = token ? JSON.stringify({ token }) : '';
+
+const g = globalThis as { __cfAnalyticsLogged?: boolean };
+if (live && !g.__cfAnalyticsLogged) {
+  g.__cfAnalyticsLogged = true;
+  if (beacon) console.log('[analytics] Cloudflare Web Analytics is on for this build.');
+  else if (raw) console.warn('[analytics] CF_ANALYTICS_TOKEN is set but is not a token Cloudflare would accept, so analytics is off. Paste only the token value from Cloudflare.');
+  else console.warn('[analytics] CF_ANALYTICS_TOKEN is not set for this build, so analytics is off.');
+}
+---
+{live && beacon && (
+  <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={beacon}></script>
+)}

@@ -11,6 +11,7 @@ import Footer from '../components/Footer.astro';
 import Icons from '../components/Icons.astro';
 import Daily from '../components/Daily.astro';
 import HomeScreen from '../components/HomeScreen.astro';
+import Analytics from '../components/Analytics.astro';
 import { SITE } from '../site';
 
 const {
@@ -75,5 +76,6 @@ const sw = process.env.PREVIEW_FILES === '1' ? undefined : '/sw.js';
     <HomeScreen />
     <div class="toast" id="toast" role="status" hidden></div>
     <script src="../scripts/site.ts"></script>
+    <Analytics />
   </body>
 </html>
