@@ -26,8 +26,9 @@ const esc = (s = '') =>
 // Housewatch look, in email-safe form: black band, red hazard stripe, condensed caps
 // for labels and heads (Oswald where the client loads it), Georgia for reading text.
 const SITE = 'https://housewatch.news';
-const C = { ink: '#0b0b0b', paper: '#ffffff', card: '#f3f3f2', text: '#111111', mute: '#5c5c5c', rule: '#e1e1e1', red: '#c8102e', band: '#0b0b0b', bandMute: '#a3a3a3' };
+const C = { ink: '#0b0b0b', paper: '#ffffff', card: '#f3f3f2', text: '#111111', mute: '#5c5c5c', rule: '#e1e1e1', red: '#c8102e', band: '#0b0b0b', bandMute: '#a3a3a3', redHot: '#e4312b' };
 const HEAD = "Oswald, 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif";
+const WORD = "Anton, Impact, 'Arial Narrow Bold', 'Arial Black', sans-serif";
 const TEXT = "Georgia, 'Times New Roman', serif";
 const BEATS = { Paycheck: 'paycheck', Health: 'health', 'The Job': 'the-job', Gear: 'gear' };
 
@@ -112,13 +113,17 @@ export function buildEmail(stories, { unsubscribe = true, more = [] } = {}) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light">
 <title>${esc(subject)}</title>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body style="margin:0;padding:0;background:#e9e9e7">
 <div style="display:none;max-height:0;overflow:hidden;mso-hide:all">${esc(lead.dek)}&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#e9e9e7"><tr><td align="center" style="padding:20px 10px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:${C.paper}">
-  <tr><td style="background:${C.band};font-size:0;line-height:0"><a href="${SITE}"><img src="${SITE}/email/masthead.png" width="600" alt="Housewatch Daily: News for the rank and file" style="display:block;width:100%;max-width:600px;height:auto;border:0;color:#ffffff;font-family:${HEAD};font-size:24px;line-height:1.2"></a></td></tr>
+  <tr><td bgcolor="${C.red}" style="background:${C.red};height:6px;font-size:6px;line-height:6px">&nbsp;</td></tr>
+  <tr><td bgcolor="${C.band}" style="background:${C.band};padding:24px 32px 22px">
+    <a href="${SITE}" style="text-decoration:none;font-family:${WORD};font-size:44px;line-height:1;letter-spacing:.01em;text-transform:uppercase"><span style="color:#ffffff">Housewatch</span> <span style="color:${C.redHot}">Daily</span></a>
+    <p style="margin:10px 0 0;font-family:${HEAD};font-size:12px;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:${C.bandMute}">News for the rank and file</p>
+  </td></tr>
   <tr><td style="padding:14px 32px;border-bottom:1px solid ${C.rule};font-family:${HEAD};font-size:12px;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:${C.mute}">${esc(dateLine())}</td></tr>
   ${leadBlock(lead)}
   ${rest.map(alsoBlock).join('')}
@@ -126,7 +131,7 @@ export function buildEmail(stories, { unsubscribe = true, more = [] } = {}) {
   <tr><td style="padding:34px 32px 30px">
     <p style="margin:0;font-family:${TEXT};font-size:15px;line-height:1.5;color:${C.mute}">Got a tip, a correction or a story from your house? Reply to this email or write <a href="mailto:editor@housewatch.news" style="color:${C.text}">editor@housewatch.news</a>.</p>
   </td></tr>
-  <tr><td style="background:${C.band};padding:24px 32px 26px">
+  <tr><td bgcolor="${C.band}" style="background:${C.band};padding:24px 32px 26px">
     <p style="margin:0 0 14px;font-family:${HEAD};font-weight:600;font-size:13px;line-height:1;letter-spacing:.14em;text-transform:uppercase">${beats}</p>
     <p style="margin:0 0 8px;font-family:${TEXT};font-size:14px;line-height:1.5;color:${C.bandMute}">Forwarded this? <a href="${SITE}/#daily" style="color:#f2f2f2">Get Housewatch Daily</a>, free every weekday morning.</p>
     <p style="margin:0;font-family:${TEXT};font-size:14px;line-height:1.5;color:${C.bandMute}">You signed up at <a href="${SITE}" style="color:${C.bandMute}">housewatch.news</a>. ${
