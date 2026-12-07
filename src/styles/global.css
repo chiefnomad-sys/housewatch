@@ -104,6 +104,10 @@ section.blk { padding-block: 26px; }
 .daily p.pitch { color: var(--band-mute); font-size: 17px; max-width: 46ch; }
 .daily form { display: grid; gap: 8px; max-width: 480px; }
 .daily input[type='email'] { font: 17px var(--f-text); padding: 13px 14px; border: 2px solid var(--band-fg); background: #fff; color: #111; border-radius: 0; width: 100%; }
+.daily .extra { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.daily .extra legend { padding: 0; margin-bottom: 6px; font-family: var(--f-head); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--band-mute); }
+.daily .extra select, .daily .extra input { font: 15px var(--f-text); padding: 10px 12px; border: 2px solid var(--band-fg); background: #fff; color: #111; border-radius: 0; width: 100%; min-width: 0; min-height: 46px; }
+@media (max-width: 420px) { .daily .extra { grid-template-columns: 1fr; } }
 .daily .go { min-height: 50px; background: var(--btn); color: #fff; font-family: var(--f-head); font-weight: 600; font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase; }
 .daily .go[disabled] { opacity: 0.6; }
 .daily .fine { font-family: var(--f-head); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--band-mute); min-height: 1.4em; }

@@ -117,3 +117,28 @@ export function iconSvg(size: number, fill: number, radius = 0) {
 export async function appIcon(size: number, fill = 0.78) {
   return new Resvg(iconSvg(size, fill), { fitTo: { mode: 'width', value: size } }).render().asPng();
 }
+
+// Housewatch Daily email masthead, drawn at 2x for a 600px-wide email: the hazard
+// stripe, the wordmark, and the Daily line. Email clients can't load our web fonts or
+// SVG, so the masthead goes out as one PNG.
+export async function emailMasthead() {
+  const W = 1200, H = 300, pad = 64;
+  const wmW = 560;
+  return toPng(
+    h('div', { width: W, height: H, display: 'flex', flexDirection: 'column', background: INK, color: WHITE, fontFamily: 'Oswald' }, [
+      img(uri(stripeSvg(W, 20)), W, 20),
+      h('div', { display: 'flex', flexGrow: 1, alignItems: 'center', justifyContent: 'space-between', padding: `0 ${pad}px` }, [
+        h('div', { display: 'flex', flexDirection: 'column' }, [
+          img(uri(wordmarkSvg()), wmW, Math.round(wmW / WM_RATIO)),
+          h('div', { display: 'flex', marginTop: 22, fontSize: 30, fontWeight: 600, letterSpacing: 7, textTransform: 'uppercase' }, [
+            h('span', { color: RED }, 'Daily'),
+            h('span', { color: MUTE, marginLeft: 18 }, 'News for the rank and file'),
+          ]),
+        ]),
+        img(uri(hmarkSvg()), 104, 130),
+      ]),
+    ]),
+    W,
+    H
+  );
+}

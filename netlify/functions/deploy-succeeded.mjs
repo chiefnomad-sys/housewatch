@@ -41,7 +41,7 @@ export const handler = async (event) => {
     const to = env('HOUSEWATCH_DAILY_TEST_TO');
     if (!to) return done('test mode but HOUSEWATCH_DAILY_TEST_TO is empty; sent nothing');
     const picks = fresh.length ? fresh : stories.slice(0, 1);
-    const { subject, html, text } = buildEmail(picks, { unsubscribe: false });
+    const { subject, html, text } = buildEmail(picks, { unsubscribe: false, more: moreFor(stories, picks) });
     await resend('/emails', { from: from(), to: [to], subject: `[Test] ${subject}`, html, text, ...replyTo() });
     await remember();
     return done(`test: sent ${picks.map((s) => s.slug).join(', ')} to the test address only`);
@@ -62,7 +62,7 @@ export const handler = async (event) => {
 
   // Record first, so a retry or a second deploy can never send the same story twice.
   await remember();
-  const { subject, html, text } = buildEmail(fresh);
+  const { subject, html, text } = buildEmail(fresh, { more: moreFor(stories, fresh) });
   const out = await resend('/broadcasts', {
     segment_id: segment,
     from: from(),
@@ -77,7 +77,9 @@ export const handler = async (event) => {
 };
 
 const from = () => env('HOUSEWATCH_DAILY_FROM', 'Housewatch Daily <daily@housewatch.news>');
-const replyTo = () => (env('HOUSEWATCH_DAILY_REPLY_TO') ? { reply_to: env('HOUSEWATCH_DAILY_REPLY_TO') } : {});
+const replyTo = () => ({ reply_to: env('HOUSEWATCH_DAILY_REPLY_TO', 'editor@housewatch.news') });
+// Up to three recent stories that aren't in this issue, for the "Recently on Housewatch" list.
+const moreFor = (stories, picks) => stories.filter((s) => !picks.some((p) => p.slug === s.slug)).slice(0, 3);
 function done(msg) {
   console.log(`[housewatch-daily] ${msg}`);
   return { statusCode: 200, body: msg };
