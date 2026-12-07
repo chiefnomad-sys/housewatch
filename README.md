@@ -28,7 +28,7 @@ Both use Netlify Forms. In Netlify, turn on form detection (Forms > Enable form 
 
 Publishing a story sends the email. After each production deploy, `netlify/functions/deploy-succeeded.mjs` reads `/daily.json`, finds stories that haven't gone out (dated in the last 3 days), and sends them through Resend as a broadcast to the Housewatch Daily segment. It keeps the list of sent stories in Netlify Blobs, so a story never goes twice, and its first run only records what is already live. `netlify/functions/submission-created.mjs` copies each new signup from the `daily` form into that Resend segment; Netlify keeps its own copy too. The email layout is in `netlify/lib/daily.mjs`.
 
-Netlify environment variables (entered in Netlify, never committed): `RESEND_API_KEY`, `HOUSEWATCH_DAILY_SEGMENT` (Resend segment id), `HOUSEWATCH_DAILY_MODE` (`off` by default, `test` sends only to `HOUSEWATCH_DAILY_TEST_TO`, `live` sends to subscribers), and optional `HOUSEWATCH_DAILY_FROM` and `HOUSEWATCH_DAILY_REPLY_TO`. The function log in Netlify (Logs > Functions > deploy-succeeded) says what each deploy did.
+Netlify environment variables (entered in Netlify, never committed): `RESEND_API_KEY`, `HOUSEWATCH_DAILY_SEGMENT` (Resend segment id), `HOUSEWATCH_DAILY_MODE` (`off` by default, `test` sends only to `HOUSEWATCH_DAILY_TEST_TO`, `live` sends to subscribers), and optional `HOUSEWATCH_DAILY_FROM` and `HOUSEWATCH_DAILY_REPLY_TO`. The function log in Netlify (Logs > Functions > deploy-succeeded) says what each deploy did. To test, set `HOUSEWATCH_DAILY_MODE` to `test` and `HOUSEWATCH_DAILY_TEST_TO` to one address, redeploy, then set the mode back.
 
 ## Keystatic on the live site
 
