@@ -5,13 +5,13 @@
 //   HOUSEWATCH_DAILY_MODE      off (default) | test | live
 //   HOUSEWATCH_DAILY_TEST_TO   the one address test mode sends to
 //   HOUSEWATCH_DAILY_FROM      optional, default "Housewatch Daily <daily@housewatch.news>"
-//   HOUSEWATCH_DAILY_REPLY_TO  optional reply-to address
+//   HOUSEWATCH_DAILY_REPLY_TO  optional, default editor@housewatch.news
 
 export const env = (k, d = '') => (process.env[k] ?? d).trim();
 
-export async function resend(path, body) {
+export async function resend(path, body, method = 'POST') {
   const res = await fetch(`https://api.resend.com${path}`, {
-    method: 'POST',
+    method,
     headers: { Authorization: `Bearer ${env('RESEND_API_KEY')}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   });
@@ -23,46 +23,135 @@ export async function resend(path, body) {
 const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const F = "Georgia, 'Times New Roman', serif";
+// Housewatch look, in email-safe form: black band, red hazard stripe, condensed caps
+// for labels and heads (Oswald where the client loads it), Georgia for reading text.
+const SITE = 'https://housewatch.news';
+const C = { ink: '#0b0b0b', paper: '#ffffff', card: '#f3f3f2', text: '#111111', mute: '#5c5c5c', rule: '#e1e1e1', red: '#c8102e', band: '#0b0b0b', bandMute: '#a3a3a3' };
+const HEAD = "Oswald, 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif";
+const TEXT = "Georgia, 'Times New Roman', serif";
+const BEATS = { Paycheck: 'paycheck', Health: 'health', 'The Job': 'the-job', Gear: 'gear' };
 
-function storyBlock(s, lead) {
-  const short = (s.short ?? []).length
-    ? `<p style="margin:18px 0 6px;font:700 12px/1 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b3261e">The short version</p>
-       <ul style="margin:0;padding-left:20px">${s.short.map((l) => `<li style="margin:0 0 8px">${esc(l)}</li>`).join('')}</ul>`
-    : '';
+const kicker = (t, color = C.red) =>
+  `<p style="margin:0 0 10px;font-family:${HEAD};font-weight:600;font-size:13px;line-height:1;letter-spacing:.14em;text-transform:uppercase;color:${color}">${esc(t)}</p>`;
+
+const button = (href, label) => `
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px"><tr>
+    <td bgcolor="${C.red}" style="background:${C.red}">
+      <a href="${esc(href)}" style="display:inline-block;padding:14px 22px;font-family:${HEAD};font-weight:600;font-size:14px;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:#ffffff;text-decoration:none">${esc(label)}</a>
+    </td>
+  </tr></table>`;
+
+function shortBox(lines) {
+  if (!lines?.length) return '';
   return `
-  <tr><td style="padding:${lead ? '8px' : '28px'} 0 0">
-    <p style="margin:0 0 8px;font:700 12px/1 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#666">${esc(s.beat)}</p>
-    <h2 style="margin:0 0 10px;font:700 ${lead ? 26 : 21}px/1.2 ${F}"><a href="${esc(s.url)}" style="color:#111;text-decoration:none">${esc(s.title)}</a></h2>
-    <p style="margin:0;font:17px/1.5 ${F};color:#333">${esc(s.dek)}</p>
-    ${lead ? short : ''}
-    <p style="margin:18px 0 0"><a href="${esc(s.url)}" style="display:inline-block;background:#111;color:#fff;font:700 14px/1 Arial,sans-serif;padding:12px 18px;text-decoration:none;border-radius:3px">Read the story</a></p>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px;border:2px solid ${C.ink};background:${C.card}">
+    <tr><td height="6" style="height:6px;font-size:0;line-height:0;background:${C.red}">&nbsp;</td></tr>
+    <tr><td style="padding:14px 16px 6px">
+      <p style="margin:0 0 10px;font-family:${HEAD};font-weight:600;font-size:13px;line-height:1;letter-spacing:.14em;text-transform:uppercase;color:${C.text}">The short version</p>
+      ${lines
+        .map(
+          (l) => `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 10px"><tr>
+        <td valign="top" style="padding:7px 10px 0 0"><div style="width:9px;height:9px;background:${C.red};font-size:0;line-height:0">&nbsp;</div></td>
+        <td valign="top" style="font-family:${HEAD};font-size:16px;line-height:1.35;color:${C.text}">${esc(l)}</td>
+      </tr></table>`
+        )
+        .join('')}
+    </td></tr>
+  </table>`;
+}
+
+function leadBlock(s) {
+  return `
+  <tr><td style="padding:30px 32px 6px">
+    ${kicker(s.beat)}
+    <h1 style="margin:0;font-family:${HEAD};font-weight:600;font-size:30px;line-height:1.12;color:${C.text}"><a href="${esc(s.url)}" style="color:${C.text};text-decoration:none">${esc(s.title)}</a></h1>
+    <p style="margin:14px 0 0;font-family:${TEXT};font-size:18px;line-height:1.5;color:#333333">${esc(s.dek)}</p>
+    ${shortBox(s.short)}
+    ${button(s.url, 'Read the story')}
   </td></tr>`;
 }
 
-export function buildEmail(stories, { unsubscribe = true } = {}) {
+function alsoBlock(s) {
+  return `
+  <tr><td style="padding:26px 32px 0">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:3px solid ${C.ink};padding-top:18px">
+      ${kicker(s.beat)}
+      <h2 style="margin:0;font-family:${HEAD};font-weight:600;font-size:22px;line-height:1.15;color:${C.text}"><a href="${esc(s.url)}" style="color:${C.text};text-decoration:none">${esc(s.title)}</a></h2>
+      <p style="margin:10px 0 0;font-family:${TEXT};font-size:17px;line-height:1.5;color:#333333">${esc(s.dek)}</p>
+      <p style="margin:12px 0 0;font-family:${HEAD};font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase"><a href="${esc(s.url)}" style="color:${C.red};text-decoration:none">Read the story &rarr;</a></p>
+    </td></tr></table>
+  </td></tr>`;
+}
+
+function moreBlock(more) {
+  if (!more?.length) return '';
+  return `
+  <tr><td style="padding:34px 32px 0">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid ${C.rule};padding-top:18px">
+      ${kicker('Recently on Housewatch', C.text)}
+      ${more
+        .map(
+          (s) => `<p style="margin:0 0 12px;font-family:${HEAD};font-size:16px;line-height:1.35"><span style="font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:${C.red}">${esc(s.beat)}</span><br><a href="${esc(s.url)}" style="color:${C.text};text-decoration:none">${esc(s.title)}</a></p>`
+        )
+        .join('')}
+    </td></tr></table>
+  </td></tr>`;
+}
+
+const dateLine = (d = new Date()) =>
+  new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'America/New_York' }).format(d);
+
+export function buildEmail(stories, { unsubscribe = true, more = [] } = {}) {
   const [lead, ...rest] = stories;
   const subject = lead.title;
-  const html = `<!doctype html><html><body style="margin:0;background:#f4f2ee">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f2ee"><tr><td align="center" style="padding:24px 12px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff;padding:28px;font:17px/1.5 ${F};color:#111">
-  <tr><td style="padding:0 28px 14px;border-bottom:3px solid #111">
-    <p style="margin:0;font:700 22px/1 ${F}">Housewatch <em>Daily</em></p>
-    <p style="margin:6px 0 0;font:13px/1.3 Arial,sans-serif;color:#666">News for the rank and file</p>
+  const beats = Object.entries(BEATS)
+    .map(([n, slug]) => `<a href="${SITE}/${slug}/" style="color:#f2f2f2;text-decoration:none">${n}</a>`)
+    .join('<span style="color:#555555">&nbsp;&nbsp;/&nbsp;&nbsp;</span>');
+  const html = `<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light">
+<title>${esc(subject)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body style="margin:0;padding:0;background:#e9e9e7">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all">${esc(lead.dek)}&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#e9e9e7"><tr><td align="center" style="padding:20px 10px">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:${C.paper}">
+  <tr><td style="background:${C.band};font-size:0;line-height:0"><a href="${SITE}"><img src="${SITE}/email/masthead.png" width="600" alt="Housewatch Daily: News for the rank and file" style="display:block;width:100%;max-width:600px;height:auto;border:0;color:#ffffff;font-family:${HEAD};font-size:24px;line-height:1.2"></a></td></tr>
+  <tr><td style="padding:14px 32px;border-bottom:1px solid ${C.rule};font-family:${HEAD};font-size:12px;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:${C.mute}">${esc(dateLine())}</td></tr>
+  ${leadBlock(lead)}
+  ${rest.map(alsoBlock).join('')}
+  ${moreBlock(more)}
+  <tr><td style="padding:34px 32px 30px">
+    <p style="margin:0;font-family:${TEXT};font-size:15px;line-height:1.5;color:${C.mute}">Got a tip, a correction or a story from your house? Reply to this email or write <a href="mailto:editor@housewatch.news" style="color:${C.text}">editor@housewatch.news</a>.</p>
   </td></tr>
-  <tr><td style="padding:0 28px 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-    ${storyBlock(lead, true)}
-    ${rest.map((s) => storyBlock(s, false)).join('')}
-  </table></td></tr>
-  <tr><td style="padding:18px 28px 0;border-top:1px solid #ddd;font:13px/1.5 Arial,sans-serif;color:#666">
-    You signed up for Housewatch Daily at <a href="https://housewatch.news" style="color:#666">housewatch.news</a>.
-    ${unsubscribe ? '<a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#666">Unsubscribe</a>.' : '(Test send: real issues carry an unsubscribe link here.)'}
+  <tr><td style="background:${C.band};padding:24px 32px 26px">
+    <p style="margin:0 0 14px;font-family:${HEAD};font-weight:600;font-size:13px;line-height:1;letter-spacing:.14em;text-transform:uppercase">${beats}</p>
+    <p style="margin:0 0 8px;font-family:${TEXT};font-size:14px;line-height:1.5;color:${C.bandMute}">Forwarded this? <a href="${SITE}/#daily" style="color:#f2f2f2">Get Housewatch Daily</a>, free every weekday morning.</p>
+    <p style="margin:0;font-family:${TEXT};font-size:14px;line-height:1.5;color:${C.bandMute}">You signed up at <a href="${SITE}" style="color:${C.bandMute}">housewatch.news</a>. ${
+      unsubscribe
+        ? `<a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:${C.bandMute}">Unsubscribe</a>.`
+        : '(Test send: real issues have an unsubscribe link here.)'
+    }</p>
   </td></tr>
-</table></td></tr></table></body></html>`;
+</table>
+</td></tr></table>
+</body></html>`;
   const text = [
-    'HOUSEWATCH DAILY',
+    `HOUSEWATCH DAILY, ${dateLine()}`,
     '',
-    ...stories.flatMap((s, i) => [s.title, s.dek, ...(i === 0 ? (s.short ?? []).map((l) => `- ${l}`) : []), `Read the story: ${s.url}`, '']),
+    ...stories.flatMap((s, i) => [
+      s.beat.toUpperCase(),
+      s.title,
+      s.dek,
+      ...(i === 0 && s.short?.length ? ['', 'The short version:', ...s.short.map((l) => `- ${l}`)] : []),
+      `Read the story: ${s.url}`,
+      '',
+    ]),
+    ...(more.length ? ['RECENTLY ON HOUSEWATCH', ...more.map((s) => `${s.title}: ${s.url}`), ''] : []),
+    'Tips and corrections: editor@housewatch.news',
+    `Forwarded this? Get Housewatch Daily: ${SITE}/#daily`,
     unsubscribe ? 'Unsubscribe: {{{RESEND_UNSUBSCRIBE_URL}}}' : '(Test send)',
   ].join('\n');
   return { subject, html, text };

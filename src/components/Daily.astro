@@ -3,6 +3,17 @@
 // swap the action for a newsletter provider later without changing the look.
 import HMark from './HMark.astro';
 const { id = 'daily' } = Astro.props;
+const ROLES = [
+  'Firefighter',
+  'Firefighter/EMT or Paramedic',
+  'Driver/Engineer',
+  'Lieutenant',
+  'Captain',
+  'Battalion Chief or above',
+  'Retired',
+  'Family or supporter',
+  'Other',
+];
 ---
 <section class="daily" id={id} aria-labelledby={`${id}-h`}>
   <div class="wrap inner">
@@ -19,6 +30,16 @@ const { id = 'daily' } = Astro.props;
         <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off" /></label></p>
         <label class="vh" for={`${id}-email`}>Email address</label>
         <input id={`${id}-email`} type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required />
+        <fieldset class="extra">
+          <legend>Optional, helps us cover your side of the job</legend>
+          <label class="vh" for={`${id}-role`}>Your role</label>
+          <select id={`${id}-role`} name="role">
+            <option value="">Your role</option>
+            {ROLES.map((r) => <option value={r}>{r}</option>)}
+          </select>
+          <label class="vh" for={`${id}-dept`}>Your department</label>
+          <input id={`${id}-dept`} type="text" name="department" autocomplete="organization" maxlength="120" placeholder="Your department" />
+        </fieldset>
         <button class="go" type="submit">Get Housewatch Daily</button>
       </form>
       <p class="fine" data-fine role="status">Free. One email a weekday. Stop anytime.</p>
