@@ -26,6 +26,7 @@ const esc = (s = '') =>
 // Housewatch look, in email-safe form: black band, red hazard stripe, condensed caps
 // for labels and heads (Oswald where the client loads it), Georgia for reading text.
 const SITE = 'https://housewatch.news';
+const ADDRESS = 'Housewatch, PO Box 329, Wilton, CT 06897';
 const C = { ink: '#0b0b0b', paper: '#ffffff', card: '#f3f3f2', text: '#111111', mute: '#5c5c5c', rule: '#e1e1e1', red: '#c8102e', band: '#0b0b0b', bandMute: '#a3a3a3', redHot: '#e4312b' };
 const HEAD = "Oswald, 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif";
 const WORD = "Anton, Impact, 'Arial Narrow Bold', 'Arial Black', sans-serif";
@@ -139,6 +140,7 @@ export function buildEmail(stories, { unsubscribe = true, more = [] } = {}) {
         ? `<a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:${C.bandMute}">Unsubscribe</a>.`
         : '(Test send: real issues have an unsubscribe link here.)'
     }</p>
+    <p style="margin:8px 0 0;font-family:${TEXT};font-size:13px;line-height:1.5;color:${C.bandMute}">${ADDRESS}</p>
   </td></tr>
 </table>
 </td></tr></table>
@@ -158,6 +160,7 @@ export function buildEmail(stories, { unsubscribe = true, more = [] } = {}) {
     'Tips and corrections: editor@housewatch.news',
     `Forwarded this? Get Housewatch Daily: ${SITE}/#daily`,
     unsubscribe ? 'Unsubscribe: {{{RESEND_UNSUBSCRIBE_URL}}}' : '(Test send)',
+    ADDRESS,
   ].join('\n');
   return { subject, html, text };
 }
