@@ -10,6 +10,7 @@ import HMark from '../../components/HMark.astro';
 import { getStories, mainBeat, readMinutes, formatDate, type Story } from '../../lib/content';
 import { beatSlug } from '../../site';
 import JsonLd from '../../components/JsonLd.astro';
+import { publishedIso, publishedClock } from '../../lib/published';
 
 export async function getStaticPaths() {
   const stories = await getStories();
@@ -22,18 +23,31 @@ const url = new URL(`/stories/${story.id}/`, Astro.site).href;
 const sameBeat = all.filter((s) => s !== story && s.data.beats.some((b) => d.beats.includes(b)));
 const pq = d.pull_quote?.text?.trim() ? d.pull_quote : undefined;
 const split = pq && story.rendered?.html ? splitAfterParagraph(story.rendered.html, pq.after_paragraph ?? 2) : null;
+const published = publishedIso(story.id, d.date);
+const clock = publishedClock(story.id, d.date);
+// The latest correction, if any, is when the story last changed.
+const lastFix = d.corrections.map((c) => c.date).sort((a, b) => b.valueOf() - a.valueOf())[0];
+const modified = lastFix && lastFix.toISOString().slice(0, 10) > published.slice(0, 10) ? lastFix.toISOString().slice(0, 10) : undefined;
 const more = [...sameBeat, ...all.filter((s) => s !== story && !sameBeat.includes(s))].slice(0, 3);
 ---
-<Base title={d.title} description={d.dek} ogImage={`/og/${story.id}.png`} ogType="article" published={d.date.toISOString()} section={mainBeat(story)} daily={false}>
+<Base title={d.title} description={d.dek} ogImage={`/og/${story.id}.png`} ogType="article" published={published} section={mainBeat(story)} daily={false}>
   <JsonLd slot="head" schema={{
     '@context': 'https://schema.org',
     '@type': 'NewsArticle',
     headline: d.title,
     description: d.dek,
-    datePublished: d.date.toISOString(),
+    datePublished: published,
+    ...(modified ? { dateModified: modified } : {}),
     image: [new URL(`/og/${story.id}.png`, Astro.site).href],
-    author: { '@type': 'Organization', name: d.author },
-    publisher: { '@type': 'Organization', name: 'Housewatch', url: Astro.site?.href },
+    author: { '@type': 'Organization', name: d.author, url: new URL('/about/', Astro.site).href },
+    publisher: {
+      '@type': 'NewsMediaOrganization',
+      name: 'Housewatch',
+      url: Astro.site?.href,
+      logo: { '@type': 'ImageObject', url: new URL('/icons/icon-512.png', Astro.site).href, width: 512, height: 512 },
+      publishingPrinciples: new URL('/about/', Astro.site).href,
+      correctionsPolicy: new URL('/corrections/', Astro.site).href,
+    },
     mainEntityOfPage: url,
     articleSection: mainBeat(story),
   }} />
@@ -46,7 +60,7 @@ const more = [...sameBeat, ...all.filter((s) => s !== story && !sameBeat.include
         <h1>{d.title}</h1>
         <p class="dek">{d.dek}</p>
         <div class="byline">
-          <div class="who">{d.author}<span>{formatDate(d.date)} · {readMinutes(story)} min read</span></div>
+          <div class="who">{d.author}<span><time datetime={published}>{formatDate(d.date)}{clock && `, ${clock}`}</time> · {readMinutes(story)} min read</span></div>
           <button type="button" class="crew" data-share data-url={url} data-title={d.title}><svg class="i"><use href="#i-people" /></svg>Share with the crew</button>
         </div>
       </div>
