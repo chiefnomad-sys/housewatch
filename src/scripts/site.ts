@@ -127,7 +127,7 @@ document.querySelectorAll<HTMLFormElement>('form[data-signup]').forEach((form) =
       });
       if (!res.ok) throw new Error(String(res.status));
       form.reset();
-      if (fine) { fine.textContent = "You're on the list. First one lands tomorrow morning."; fine.className = 'fine ok'; }
+      if (fine) { fine.textContent = "You're on the list. First one lands tomorrow."; fine.className = 'fine ok'; }
     } catch {
       if (fine) { fine.textContent = "That didn't go through. Try again in a minute."; fine.className = 'fine err'; }
     } finally {
