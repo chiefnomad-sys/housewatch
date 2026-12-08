@@ -5,7 +5,8 @@
 // HOUSEWATCH_DAILY_MODE decides what happens:
 //   off  (default) only records which stories are live, sends nothing
 //   test sends the new stories (or the newest story if none) to HOUSEWATCH_DAILY_TEST_TO only
-//   live sends new stories to every Housewatch Daily subscriber
+//   live sends new stories to every Housewatch Daily subscriber; if Resend refuses,
+//        the editor gets an email saying why and the story tries again next deploy
 // The first run ever only records what's already live, so old stories never go out.
 import { getStore, connectLambda } from '@netlify/blobs';
 import { env, resend, buildEmail } from '../lib/daily.mjs';
@@ -62,19 +63,46 @@ export const handler = async (event) => {
 
   // Record first, so a retry or a second deploy can never send the same story twice.
   await remember();
+  const slugs = fresh.map((s) => s.slug).join(', ');
   const { subject, html, text } = buildEmail(fresh, { more: moreFor(stories, fresh) });
-  const out = await resend('/broadcasts', {
-    segment_id: segment,
-    from: from(),
-    subject,
-    html,
-    text,
-    name: `Housewatch Daily: ${fresh.map((s) => s.slug).join(', ')}`,
-    send: true,
-    ...replyTo(),
-  });
-  return done(`live: broadcast ${out.id} for ${fresh.map((s) => s.slug).join(', ')}`);
+  let out;
+  try {
+    out = await resend('/broadcasts', {
+      segment_id: segment,
+      from: from(),
+      subject,
+      html,
+      text,
+      name: `Housewatch Daily: ${slugs}`,
+      send: true,
+      ...replyTo(),
+    });
+  } catch (e) {
+    // Resend refused it, so nothing went out. Un-record these stories so the next
+    // production deploy (still inside FRESH_DAYS) tries again, and tell the editor why.
+    await store.setJSON('sent', [...new Set([...seen, ...all])].filter((slug) => !fresh.some((s) => s.slug === slug)));
+    await alert(subject, slugs, e.message);
+    return done(`live: broadcast FAILED for ${slugs}: ${e.message}`);
+  }
+  return done(`live: broadcast ${out.id} for ${slugs}`);
 };
+
+// A failed send is otherwise silent, so email the editor what Resend said.
+async function alert(subject, slugs, why) {
+  const to = env('HOUSEWATCH_DAILY_ALERT_TO', 'editor@housewatch.news');
+  const body = [
+    `Housewatch Daily did not go out for: ${subject} (${slugs}).`,
+    '',
+    `Resend said: ${why}`,
+    '',
+    'Nothing was sent to subscribers. The story will try again on the next live deploy within 3 days of its date.',
+  ].join('\n');
+  try {
+    await resend('/emails', { from: from(), to: [to], subject: `Housewatch Daily did not send: ${subject}`, text: body });
+  } catch (e) {
+    console.error('[housewatch-daily] alert not sent either', e.message);
+  }
+}
 
 const from = () => env('HOUSEWATCH_DAILY_FROM', 'Housewatch Daily <daily@housewatch.news>');
 const replyTo = () => ({ reply_to: env('HOUSEWATCH_DAILY_REPLY_TO', 'editor@housewatch.news') });

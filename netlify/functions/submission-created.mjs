@@ -1,8 +1,8 @@
 // Runs after every verified Netlify Forms submission. A Housewatch Daily signup is
 // copied into the Resend segment the emails go to, with the optional role and
-// department saved on the contact. Netlify keeps its own copy of every answer under
+// department saved on the contact, and gets the welcome email. Netlify keeps its own copy of every answer under
 // Forms > daily either way, so nothing is lost if Resend isn't set up yet.
-import { env, resend } from '../lib/daily.mjs';
+import { env, resend, buildWelcome } from '../lib/daily.mjs';
 
 const ROLES = new Set([
   'Firefighter',
@@ -53,7 +53,7 @@ export const handler = async (event) => {
   const base = { email, unsubscribed: false, segments: [{ id: segment }] };
   try {
     await resend('/contacts', hasProps ? { ...base, properties } : base);
-    return ok(hasProps ? 'added with answers' : 'added');
+    return ok(`${hasProps ? 'added with answers' : 'added'}${await welcome(email)}`);
   } catch (e) {
     // Most likely an existing contact (or, rarely, a property Resend wouldn't take).
     // Never lose the signup: put them in the segment, then save the answers if we can.
@@ -62,7 +62,7 @@ export const handler = async (event) => {
       try {
         await resend('/contacts', base);
         await saveAnswers(id, properties);
-        return ok('added');
+        return ok(`added${await welcome(email)}`);
       } catch {
         /* existing contact */
       }
@@ -75,9 +75,30 @@ export const handler = async (event) => {
     }
     // They signed up again on purpose, so count them as subscribed.
     await saveAnswers(id, { ...(hasProps ? { properties } : {}) }, true);
-    return ok('existing contact added to segment');
+    return ok(`existing contact added to segment${await welcome(email)}`);
   }
 };
+
+// The welcome only goes once the signup is safely in the segment. A failed welcome
+// never loses the signup.
+async function welcome(email) {
+  const { subject, html, text, unsubscribe } = buildWelcome(email);
+  try {
+    await resend('/emails', {
+      from: env('HOUSEWATCH_DAILY_FROM', 'Housewatch Daily <daily@housewatch.news>'),
+      to: [email],
+      subject,
+      html,
+      text,
+      reply_to: env('HOUSEWATCH_DAILY_REPLY_TO', 'editor@housewatch.news'),
+      headers: { 'List-Unsubscribe': `<${unsubscribe}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
+    });
+    return ', welcome sent';
+  } catch (e) {
+    console.error('[housewatch-daily] welcome not sent', e.message);
+    return ', welcome NOT sent';
+  }
+}
 
 async function saveAnswers(id, propsOrBody, resubscribe = false) {
   const body = resubscribe ? { unsubscribed: false, ...propsOrBody } : { properties: propsOrBody };
