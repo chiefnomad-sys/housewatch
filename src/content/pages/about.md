@@ -16,6 +16,12 @@ Housewatch reports from public records and published sources: contracts, arbitra
 
 We don't run our own interviews. When we quote someone, the quote comes from a public source, and we say where it came from.
 
+## Who we are
+
+Housewatch is an independent publication. It has no business ties to the departments, unions or companies it covers. Stories run under the Housewatch staff byline.
+
+Write to the editor at [editor@housewatch.news](mailto:editor@housewatch.news), or use the [contact form](/contact/). Mistakes get fixed and noted, as our [corrections policy](/corrections/) explains.
+
 ## The name
 
 The housewatch is the desk at the front of the station, where whoever has the watch takes the calls, tracks the alerts and logs who comes and goes. That's the job we're trying to do for you.
