@@ -235,3 +235,7 @@ footer.foot .fine { margin-top: 18px; font-family: var(--f-head); font-size: 12p
 @keyframes a2hs-in { from { transform: translateY(20px); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (min-width: 760px) { .a2hs { left: auto; right: 20px; bottom: 20px; width: 380px; } }
 @media (prefers-reduced-motion: reduce) { .a2hs { animation: none; } }
+.body table { width: 100%; border-collapse: collapse; border-top: 3px solid var(--ink); margin-block: 1.4em; font-size: 16.5px; line-height: 1.45; }
+.body thead th { font-family: var(--f-head); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; text-align: left; padding: 8px 10px 6px 0; border-bottom: 1px solid var(--ink); }
+.body tbody td { padding: 9px 10px 9px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.body tbody td:first-child { font-family: var(--f-head); font-weight: 600; font-size: 18px; color: var(--red); white-space: nowrap; width: 4.2em; }
