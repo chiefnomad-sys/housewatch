@@ -1,7 +1,7 @@
 ---
 title: How a Florida crawl maze grew into Smoke Diver
 dek: A 30-hour course at the Florida State Fire College in 1972 became the six-day test that more than 1,200 firefighters have now finished. Each graduate gets a number, and the line runs back to one Georgia firefighter.
-date: 2026-12-12
+date: 2026-12-14
 beats:
   - The Job
 author: Housewatch staff
