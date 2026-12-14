@@ -12,8 +12,7 @@ short:
 featured: false
 pull_quote:
   text: It revealed that I can do a lot more than what my mind thinks.
-  attribution: Chris Kluesner, Dubuque fire equipment operator and Georgia Smoke Diver graduate
-  source: to KCRG
+  attribution: Chris Kluesner, a Dubuque, Iowa, fire equipment operator, after finishing the Georgia course
   after_paragraph: 2
 sources:
   - title: 'Fire Engineering (1972): Smoke diver course held at Florida Fire College'
@@ -80,7 +79,7 @@ The best chapter in the history is about a stack of files. In 1995 the academy w
 
 For 10 years the course had no home. A small group kept it going, trademarked the name in 2004 and started Class 33 on Oct. 30, 2005. The Georgia Smoke Diver Association runs it now. Sgt. Moon of LaGrange became No. 1,126 in March 2022, and two years later The Intelligencer in Wheeling, W.Va., counted 1,202 graduates.
 
-The course has moved well past Georgia. Indiana held its first class in September 2013. Bryan Lloyd, a Tulsa fire captain, finished Georgia's Class 52 as the only one of eight Tulsa firefighters in it to make it, then built a program at home. Oklahoma's first class ran in Tulsa in March 2020 and graduated 12, and Lloyd now leads the Oklahoma association. The Georgia association lists Oklahoma, Indiana and Colorado as affiliates.
+The course has moved well past Georgia. Indiana held its first class in September 2013. Bryan Lloyd, a Tulsa fire captain, finished Georgia's Class 52 as the only one of eight Tulsa firefighters in it to make it, then built a program at home. Oklahoma's first class ran in Tulsa in March 2020 and graduated 12. Since 2022 the Oklahoma course has been held in Muskogee, a city southeast of Tulsa, with the Muskogee Fire Department as its partner, and Lloyd now leads the Oklahoma association. The Georgia association lists Oklahoma, Indiana and Colorado as affiliates.
 
 ## What the week asks
 
@@ -92,7 +91,7 @@ Published accounts describe search in a hay-filled smoke building in total darkn
 
 "After six days, each day gets harder because you're more and more tired," Moon told the LaGrange Daily News.
 
-Most classes end smaller than they start. The Georgia guide puts attrition anywhere from 30% to 75% over the years. One class in early 2025 picked 42 candidates from 650 applicants and graduated 11, the Salisbury Post reported. The Oklahoma association's fifth class reported to Muskogee in March 2025 with 42 firefighters, was down to 19 by Wednesday, and graduated all 19.
+Most classes end smaller than they start. The Georgia guide puts attrition anywhere from 30% to 75% over the years. One class in early 2025 picked 42 candidates from 650 applicants and graduated 11, the Salisbury Post in North Carolina reported. Oklahoma's fifth class started in March 2025 with 42 firefighters, was down to 19 by Wednesday, and graduated all 19, the Muskogee Phoenix reported.
 
 A candidate can leave by request, be pulled for performance or be sent home for a medical reason. The association says most leave by request, and each one gets an exit interview their chief can read. Plenty come back. Wayne Township, Ind., Capt. Pedro Cáceres washed out of Georgia in 2010 and out of Indiana on the second day in 2013, then finished Indiana in 2014. "I failed because I was overconfident and not well prepared mentally," Cáceres wrote in Fire Engineering.
 
@@ -102,7 +101,7 @@ None of the instructors are paid, the association says. Each course costs about 
 
 Heat is the hazard these courses plan around. In 2012 a firefighter died of heatstroke during a separate smoke diver course in Texas, run on its own curriculum. NIOSH found the rest breaks were too short and too few for the work, and no safety officer had been assigned.
 
-The programs running now describe their safety work in specific terms. In Muskogee, instructors watch every floor with thermal imagers and keep a clock on how long each student has been inside, the Oklahoma association's chief operating officer, Chad Miller, told the Muskogee Phoenix. The Georgia association's FAQ calls the safety of candidates and instructors "our number one priority" and says chiefs are welcome to come watch.
+The programs running now describe their safety work in specific terms. Oklahoma's instructors watch every floor with thermal imagers and keep a clock on how long each student has been inside, the association's chief operating officer, Chad Miller, told the same paper. The Georgia association's FAQ calls the safety of candidates and instructors "our number one priority" and says chiefs are welcome to come watch.
 
 ## Getting started
 
