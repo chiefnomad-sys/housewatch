@@ -1,4 +1,6 @@
-/* Housewatch. Mobile-first. Colors are tokens; data-look on <html> picks white or black. */
+/* Housewatch. Mobile-first. Colors are tokens; data-look on <html> picks white or black.
+   Readers switch with the light/dark button; the choice is saved as hw-look in localStorage.
+   Dark --red is a touch brighter than the brand red so small red labels stay readable on black. */
 :root {
   --f-mark: 'Pirata One', Georgia, serif;
   --f-word: 'Anton', 'Oswald', Impact, sans-serif;
@@ -14,7 +16,7 @@
 }
 :root[data-look='black'] {
   --paper: #0b0b0b; --ink: #ffffff; --ink-2: #b4b4b0; --rule: #2a2b2d; --card: #17181a;
-  --red: #e4312b; --red-hot: #e4312b; --btn: #c8102e; --band: #1b1b1b; --band-fg: #f2f2f2; --band-mute: #a3a3a3; --band-rule: #333;
+  --red: #ec4137; --red-hot: #e4312b; --btn: #c8102e; --band: #1b1b1b; --band-fg: #f2f2f2; --band-mute: #a3a3a3; --band-rule: #333;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -56,6 +58,23 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
 .top .wordmark { width: min(64vw, 300px); }
 .top .tag { display: none; }
 .join-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; background: var(--btn); color: #fff; font-family: var(--f-head); font-weight: 600; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+/* light/dark switch: shows a moon in light mode (tap for dark) and a sun in dark mode */
+.top-acts { display: flex; align-items: center; gap: 8px; flex: none; }
+.look-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1.5px solid var(--ink); color: var(--ink); }
+.js .look-btn { display: inline-flex; }
+.look-btn:hover { color: var(--red); border-color: var(--red); }
+.look-btn svg.i { width: 20px; height: 20px; }
+.look-btn .sun, :root[data-look='black'] .look-btn .moon { display: none; }
+/* phones: the switch rides at the right end of the sticky beats bar; desktop: beside Get the Daily */
+.beats-row { display: flex; align-items: center; gap: 12px; }
+.beats-row ul { flex: 1 1 auto; min-width: 0; }
+.js .look-btn.look-top { display: none; }
+.look-nav { width: 36px; height: 36px; flex: none; border-width: 1.5px; }
+@media (min-width: 760px) {
+  .js .look-btn.look-top { display: inline-flex; }
+  .js .look-btn.look-nav { display: none; }
+}
+:root[data-look='black'] .look-btn .sun { display: block; }
 .beats { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--ink); }
 .beats ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; }
 .beats ul::-webkit-scrollbar { display: none; }

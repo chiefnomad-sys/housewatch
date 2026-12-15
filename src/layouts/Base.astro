@@ -43,6 +43,21 @@ const sw = process.env.PREVIEW_FILES === '1' ? undefined : '/sw.js';
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content={SITE.look === 'black' ? '#0b0b0b' : '#ffffff'} />
+    <script is:inline>
+      // Light or dark, set before the page paints so there is no flash. The reader's own
+      // choice wins; until they make one, follow the phone or computer's setting.
+      (function () {
+        var d = document.documentElement, look;
+        d.classList.add('js');
+        try { look = localStorage.getItem('hw-look'); } catch (e) {}
+        if (look !== 'white' && look !== 'black') {
+          look = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'white' : 'black';
+        }
+        d.setAttribute('data-look', look);
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', look === 'black' ? '#0b0b0b' : '#ffffff');
+      })();
+    </script>
     <meta name="application-name" content="Housewatch" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
