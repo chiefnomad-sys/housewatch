@@ -1,5 +1,5 @@
 // Site-wide settings. LOOK is the starting look when a browser has no script; readers
-// otherwise get their device's light or dark setting until they pick with the switch at the top.
+// otherwise start on black too, until they pick with the switch at the top.
 export const SITE = {
   name: 'Housewatch',
   url: 'https://housewatch.news',

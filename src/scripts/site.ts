@@ -217,7 +217,6 @@ if (swUrl && 'serviceWorker' in navigator && location.protocol === 'https:') {
     meta?.setAttribute('content', look === 'black' ? '#0b0b0b' : '#ffffff');
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lookSet === look)));
   };
-  const saved = () => { try { return localStorage.getItem('hw-look'); } catch { return null; } };
   set(root.dataset.look === 'white' ? 'white' : 'black');
   buttons.forEach((b) =>
     b.addEventListener('click', () => {
@@ -226,7 +225,4 @@ if (swUrl && 'serviceWorker' in navigator && location.protocol === 'https:') {
       try { localStorage.setItem('hw-look', next); } catch { /* private mode */ }
     })
   );
-  // Until the reader picks, follow the device if it switches (say, at sunset).
-  const mq = window.matchMedia?.('(prefers-color-scheme: light)');
-  mq?.addEventListener?.('change', (e) => { if (!saved()) set(e.matches ? 'white' : 'black'); });
 })();
