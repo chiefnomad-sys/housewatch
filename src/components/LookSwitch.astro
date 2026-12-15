@@ -1,0 +1,15 @@
+---
+// Light / Dark switch. Two halves, the current look filled in, so it reads as a switch at a glance.
+// `compact` hides the words (they stay for screen readers) for the phone's beats bar.
+const { compact = false, class: cls = '' } = Astro.props;
+---
+<div class={`look-sw ${compact ? 'compact' : ''} ${cls}`} role="group" aria-label="Light or dark">
+  <button type="button" data-look-set="white" aria-pressed="false">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <span class={compact ? 'vh' : 'lbl'}>Light</span>
+  </button>
+  <button type="button" data-look-set="black" aria-pressed="true">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    <span class={compact ? 'vh' : 'lbl'}>Dark</span>
+  </button>
+</div>

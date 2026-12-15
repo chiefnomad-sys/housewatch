@@ -211,17 +211,17 @@ if (swUrl && 'serviceWorker' in navigator && location.protocol === 'https:') {
 (() => {
   const root = document.documentElement;
   const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-look-toggle]');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-look-set]');
   const set = (look: 'white' | 'black') => {
     root.dataset.look = look;
     meta?.setAttribute('content', look === 'black' ? '#0b0b0b' : '#ffffff');
-    buttons.forEach((b) => b.setAttribute('aria-pressed', String(look === 'black')));
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lookSet === look)));
   };
   const saved = () => { try { return localStorage.getItem('hw-look'); } catch { return null; } };
   set(root.dataset.look === 'white' ? 'white' : 'black');
   buttons.forEach((b) =>
     b.addEventListener('click', () => {
-      const next = root.dataset.look === 'black' ? 'white' : 'black';
+      const next = b.dataset.lookSet === 'white' ? 'white' : 'black';
       set(next);
       try { localStorage.setItem('hw-look', next); } catch { /* private mode */ }
     })
