@@ -1,4 +1,5 @@
-// Site-wide settings. Change LOOK to 'black' to flip the whole site to the black background.
+// Site-wide settings. LOOK is the starting look when a browser has no script; readers
+// otherwise start on black too, until they pick with the switch at the top.
 export const SITE = {
   name: 'Housewatch',
   url: 'https://housewatch.news',

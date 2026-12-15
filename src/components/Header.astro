@@ -1,5 +1,6 @@
 ---
 import Wordmark from './Wordmark.astro';
+import LookSwitch from './LookSwitch.astro';
 import { BEATS, SITE } from '../site';
 const { active = '' } = Astro.props;
 ---
@@ -7,16 +8,20 @@ const { active = '' } = Astro.props;
   <div class="wrap row">
     <a href="/" aria-label="Housewatch home"><Wordmark /></a>
     <span class="tag meta">{SITE.tagline}</span>
-    <a class="join-btn" href="#daily">Get the Daily</a>
+    <div class="top-acts">
+      <LookSwitch class="look-top" />
+      <a class="join-btn" href="#daily">Get the Daily</a>
+    </div>
   </div>
 </header>
 <nav class="beats" aria-label="Beats">
-  <div class="wrap">
+  <div class="wrap beats-row">
     <ul>
       <li><a href="/" aria-current={active === 'home' ? 'page' : undefined}>Latest</a></li>
       {BEATS.map((b) => (
         <li><a href={`/${b.slug}/`} aria-current={active === b.slug ? 'page' : undefined}>{b.name}</a></li>
       ))}
     </ul>
+    <LookSwitch class="look-nav" compact />
   </div>
 </nav>

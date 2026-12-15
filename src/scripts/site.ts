@@ -205,3 +205,24 @@ const swUrl = document.documentElement.dataset.sw;
 if (swUrl && 'serviceWorker' in navigator && location.protocol === 'https:') {
   addEventListener('load', () => navigator.serviceWorker.register(swUrl).catch(() => {}));
 }
+
+// Light/dark switch at the top of every page. The head script already set the look before
+// paint; this keeps the button in step and saves the reader's choice for next time.
+(() => {
+  const root = document.documentElement;
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-look-set]');
+  const set = (look: 'white' | 'black') => {
+    root.dataset.look = look;
+    meta?.setAttribute('content', look === 'black' ? '#0b0b0b' : '#ffffff');
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lookSet === look)));
+  };
+  set(root.dataset.look === 'white' ? 'white' : 'black');
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const next = b.dataset.lookSet === 'white' ? 'white' : 'black';
+      set(next);
+      try { localStorage.setItem('hw-look', next); } catch { /* private mode */ }
+    })
+  );
+})();
