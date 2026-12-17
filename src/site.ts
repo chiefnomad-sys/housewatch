@@ -1,11 +1,11 @@
 // Site-wide settings. LOOK is the starting look when a browser has no script; readers
-// otherwise start on black too, until they pick with the switch at the top.
+// otherwise start on white too, until they pick with the switch at the top.
 export const SITE = {
   name: 'Housewatch',
   url: 'https://housewatch.news',
   tagline: 'News for the rank and file',
   description: 'Independent news for the everyday firefighter: your paycheck, your health and the job.',
-  look: 'black' as 'white' | 'black',
+  look: 'white' as 'white' | 'black',
 };
 
 export const BEATS = [

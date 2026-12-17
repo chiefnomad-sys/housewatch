@@ -45,12 +45,12 @@ const sw = process.env.PREVIEW_FILES === '1' ? undefined : '/sw.js';
     <meta name="theme-color" content={SITE.look === 'black' ? '#0b0b0b' : '#ffffff'} />
     <script is:inline>
       // Light or dark, set before the page paints so there is no flash. The reader's own
-      // choice wins; until they make one, everyone starts on black.
+      // choice wins; until they make one, everyone starts on white.
       (function () {
         var d = document.documentElement, look;
         d.classList.add('js');
         try { look = localStorage.getItem('hw-look'); } catch (e) {}
-        if (look !== 'white' && look !== 'black') look = 'black';
+        if (look !== 'white' && look !== 'black') look = 'white';
         d.setAttribute('data-look', look);
         var m = document.querySelector('meta[name="theme-color"]');
         if (m) m.setAttribute('content', look === 'black' ? '#0b0b0b' : '#ffffff');
