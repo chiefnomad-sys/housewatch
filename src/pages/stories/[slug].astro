@@ -5,6 +5,7 @@ import Daily from '../../components/Daily.astro';
 import ShortBox from '../../components/ShortBox.astro';
 import PullQuote from '../../components/PullQuote.astro';
 import { splitAfterParagraph } from '../../lib/pull-quote';
+import { embedVideos } from '../../lib/video';
 import StoryList from '../../components/StoryList.astro';
 import HMark from '../../components/HMark.astro';
 import { getStories, mainBeat, readMinutes, formatDate, type Story } from '../../lib/content';
@@ -22,7 +23,8 @@ const d = story.data;
 const url = new URL(`/stories/${story.id}/`, Astro.site).href;
 const sameBeat = all.filter((s) => s !== story && s.data.beats.some((b) => d.beats.includes(b)));
 const pq = d.pull_quote?.text?.trim() ? d.pull_quote : undefined;
-const split = pq && story.rendered?.html ? splitAfterParagraph(story.rendered.html, pq.after_paragraph ?? 2) : null;
+const bodyHtml = story.rendered?.html ? embedVideos(story.rendered.html) : '';
+const split = pq && bodyHtml ? splitAfterParagraph(bodyHtml, pq.after_paragraph ?? 2) : null;
 const published = publishedIso(story.id, d.date);
 const clock = publishedClock(story.id, d.date);
 // The latest correction, if any, is when the story last changed.
@@ -74,6 +76,8 @@ const more = [...sameBeat, ...all.filter((s) => s !== story && !sameBeat.include
       <div class="body">
         {split && pq ? (
           <><Fragment set:html={split[0]} /><PullQuote text={pq.text!} attribution={pq.attribution} source={pq.source} /><Fragment set:html={split[1]} /></>
+        ) : bodyHtml ? (
+          <Fragment set:html={bodyHtml} />
         ) : (
           <Content />
         )}
