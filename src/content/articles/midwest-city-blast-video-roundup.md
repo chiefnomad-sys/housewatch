@@ -1,5 +1,5 @@
 ---
-title: A Midwest City house fire blast leads five clips this week
+title: "The week's best fire videos: a suspected oxygen tank blast mid-fire, and four more"
 dek: Five videos from responders' own cameras, from a blast in the middle of an Oklahoma house fire to a truck driver walked out of the burning Carlin Tunnel.
 date: 2026-12-18
 beats:
