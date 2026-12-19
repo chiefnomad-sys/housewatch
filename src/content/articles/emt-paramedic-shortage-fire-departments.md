@@ -1,7 +1,7 @@
 ---
 title: Fire departments are running short of EMTs and paramedics
 dek: Nearly one in four EMS workers now leaves the job each year, up from about one in six in 2018. New Haven is handing its paramedic calls to AMR on Jan. 1, and departments from Ohio to Florida are paying recruits through school to keep medics of their own.
-date: 2026-12-19
+date: 2026-12-21
 beats:
   - Paycheck
   - The Job
