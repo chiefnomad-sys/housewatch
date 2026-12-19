@@ -1,6 +1,6 @@
 ---
-title: Fire departments are running short of EMTs and paramedics
-dek: Nearly one in four EMS workers now leaves the job each year, up from about one in six in 2018. New Haven is handing its paramedic calls to AMR on Jan. 1, and departments from Ohio to Florida are paying recruits through school to keep medics of their own.
+title: Nearly one in four EMS workers leave each year. Fire departments are feeling it.
+dek: The yearly exit rate for EMTs and paramedics rose from 16% in 2018 to 23% in 2023. New Haven is handing its paramedic calls to AMR on Jan. 1, and departments from Ohio to Florida are paying recruits through school to keep medics of their own.
 date: 2026-12-21
 beats:
   - Paycheck
