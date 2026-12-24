@@ -1,5 +1,5 @@
 ---
-title: "The Anaheim fire was small and knocked down fast. It sent 16 firefighters to the hospital."
+title: "The Anaheim hazmat fire was small and knocked down fast. It sent 16 firefighters to the hospital."
 dek: A fire reported as a chemical fire inside an electronics plant in Anaheim, Calif., stayed in one small area and went out quickly on Wednesday, Dec. 23. Afterward, 12 Anaheim and four Orange County firefighters were taken to the hospital with breathing trouble and skin and eye irritation, and officials have not said what they were exposed to.
 date: 2026-12-24
 beats:
