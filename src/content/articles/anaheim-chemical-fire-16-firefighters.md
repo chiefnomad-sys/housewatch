@@ -1,6 +1,6 @@
 ---
 title: "The Anaheim fire was small and knocked down fast. It sent 16 firefighters to the hospital."
-dek: A chemical fire inside an electronics plant in Anaheim, Calif., stayed in one small area and went out quickly on Wednesday, Dec. 23. Afterward, 12 Anaheim and four Orange County firefighters were taken to the hospital with breathing trouble and skin and eye irritation, and officials have not said what they were exposed to.
+dek: A fire reported as a chemical fire inside an electronics plant in Anaheim, Calif., stayed in one small area and went out quickly on Wednesday, Dec. 23. Afterward, 12 Anaheim and four Orange County firefighters were taken to the hospital with breathing trouble and skin and eye irritation, and officials have not said what they were exposed to.
 date: 2026-12-24
 beats:
   - The Job
@@ -32,7 +32,7 @@ Then the crews started getting sick. MyNewsLA reported that firefighters had tro
 
 ## The building
 
-The call was to 1000 E. Ball Road, near South Lewis Street in southeast Anaheim, about three quarters of a mile west of State College Boulevard. MyNewsLA identified it as Extron Electronics Building 2, a large single-story building. KTLA described the plant as one that makes computer components, including chips used in televisions. NBC Los Angeles called it a hazmat incident.
+The call was to 1000 E. Ball Road, near South Lewis Street in southeast Anaheim, about three quarters of a mile west of State College Boulevard. MyNewsLA identified it as Extron Electronics Building 2, a large single-story building. KTLA described the plant as one that makes computer components, including chips used in televisions. NBC Los Angeles called it a hazmat incident. None of the three outlets named a chemical.
 
 Nobody has said publicly what burned or what the firefighters were exposed to. Several employees had the same kinds of symptoms and were treated at the scene, NBC Los Angeles reported. The firefighters were treated on scene first and then taken to the hospital as a precaution. As of Wednesday evening, officials had not said how serious their symptoms were or whether any had been released. The cause of the fire is under investigation.
 
