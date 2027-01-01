@@ -23,8 +23,15 @@ const {
   published,
   section,
   daily = true,
+  noindex = false,
+  seoTitle,
 } = Astro.props;
-const full = title ? `${title} | Housewatch` : `Housewatch | ${SITE.tagline}`;
+// seoTitle, when given, is used for the browser tab and search results only; the page's
+// own heading and the share card keep the plain title.
+const full = seoTitle ? `${seoTitle} | Housewatch` : title ? `${title} | Housewatch` : `Housewatch | Firefighter news for the rank and file`;
+// Big preview images and full snippets are allowed in Google Search, Discover and News.
+// Pages that have no business in search (thanks, offline, not found) say noindex instead.
+const robots = noindex ? 'noindex, follow' : 'max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL(ogImage, Astro.site);
 // The service worker only runs on the real site, not in the file preview.
@@ -37,7 +44,8 @@ const sw = process.env.PREVIEW_FILES === '1' ? undefined : '/sw.js';
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{full}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={robots} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
