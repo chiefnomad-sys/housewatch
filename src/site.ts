@@ -9,10 +9,10 @@ export const SITE = {
 };
 
 export const BEATS = [
-  { name: 'Paycheck', slug: 'paycheck', about: 'Pay, contracts, overtime, staffing, pensions and schedules.' },
-  { name: 'Health', slug: 'health', about: 'Cancer, PFAS, cardiac, behavioral health, injuries, presumption laws and workers’ comp.' },
-  { name: 'The Job', slug: 'the-job', about: 'Tactics, training, apparatus, culture and the people in the firehouse.' },
-  { name: 'Gear', slug: 'gear', about: 'Turnout gear, SCBA, tools and what departments are buying.' },
+  { name: 'Paycheck', slug: 'paycheck', seo: 'Firefighter pay, contracts and pensions', about: 'Pay, contracts, overtime, staffing, pensions and schedules.' },
+  { name: 'Health', slug: 'health', seo: 'Firefighter health, cancer and PFAS news', about: 'Cancer, PFAS, cardiac, behavioral health, injuries, presumption laws and workers’ comp.' },
+  { name: 'The Job', slug: 'the-job', seo: 'Fireground, training and firehouse news', about: 'Tactics, training, apparatus, culture and the people in the firehouse.' },
+  { name: 'Gear', slug: 'gear', seo: 'Turnout gear, SCBA and fire equipment news', about: 'Turnout gear, SCBA, tools and what departments are buying.' },
 ] as const;
 
 export type BeatName = (typeof BEATS)[number]['name'];

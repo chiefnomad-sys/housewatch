@@ -10,7 +10,7 @@ export async function getStaticPaths() {
 const { beat } = Astro.props;
 const stories = (await getStories()).filter((s) => s.data.beats.includes(beat.name));
 ---
-<Base title={beat.name} description={`${beat.name}: ${beat.about}`} active={beat.slug}>
+<Base title={beat.name} seoTitle={`${beat.name}: ${beat.seo}`} description={`${beat.about} Independent news for the everyday firefighter from Housewatch.`} active={beat.slug} noindex={stories.length === 0}>
   <section class="blk wrap">
     <div class="col" style="margin:0">
       <div class="sec-title"><h1 style="font-size:clamp(32px,8vw,48px);text-transform:uppercase">{beat.name}</h1></div>

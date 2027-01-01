@@ -10,6 +10,6 @@ export async function GET(context: APIContext) {
     title: 'Housewatch',
     description: SITE.description,
     site: context.site!,
-    items: stories.map((s) => ({ title: s.data.title, description: s.data.dek, pubDate: publishedAt(s.id, s.data.date) ?? s.data.date, link: `/stories/${s.id}/`, categories: s.data.beats })),
+    items: stories.map((s) => ({ title: s.data.title, description: s.data.dek, pubDate: publishedAt(s.id, s.data.date) ?? s.data.date, link: `/stories/${s.id}/`, categories: s.data.beats, ...(s.rendered?.html ? { content: s.rendered.html } : {}) })),
   });
 }

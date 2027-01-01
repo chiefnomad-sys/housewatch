@@ -4,7 +4,8 @@ import Daily from '../components/Daily.astro';
 import StoryList from '../components/StoryList.astro';
 import ShortBox from '../components/ShortBox.astro';
 import { getStories, pickLead, storyUrl, mainBeat, mainBeatUrl, formatDate } from '../lib/content';
-import { BEATS } from '../site';
+import { BEATS, SITE } from '../site';
+import JsonLd from '../components/JsonLd.astro';
 
 const stories = await getStories();
 const lead = pickLead(stories);
@@ -12,6 +13,31 @@ const latest = stories.filter((s) => s !== lead).slice(0, 8);
 const byBeat = BEATS.map((b) => ({ ...b, items: stories.filter((s) => s.data.beats.includes(b.name)).slice(0, 3) }));
 ---
 <Base active="home" daily={false}>
+  <JsonLd slot="head" schema={{
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'NewsMediaOrganization',
+        '@id': `${SITE.url}/#org`,
+        name: SITE.name,
+        url: `${SITE.url}/`,
+        description: SITE.description,
+        logo: { '@type': 'ImageObject', url: `${SITE.url}/icons/icon-512.png`, width: 512, height: 512 },
+        email: 'editor@housewatch.news',
+        publishingPrinciples: `${SITE.url}/about/`,
+        correctionsPolicy: `${SITE.url}/corrections/`,
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE.url}/#website`,
+        name: SITE.name,
+        url: `${SITE.url}/`,
+        description: SITE.description,
+        inLanguage: 'en',
+        publisher: { '@id': `${SITE.url}/#org` },
+      },
+    ],
+  }} />
   <section class="blk wrap">
     {lead ? (
       <div class="lead-wrap">
